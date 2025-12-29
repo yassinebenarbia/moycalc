@@ -210,10 +210,10 @@ enum CliMode {
     /// Calculate final score using concrete estimate of your scores
     #[command(arg_required_else_help = true)]
     Calculate {
-        /// Path to file containing the studied materials
+        /// Path to file containing the studied materials. You can pass Toml, Yaml or Json file
         #[arg(long, required = true)]
         materials: String,
-        /// Path to file  containing scores
+        /// Path to file  containing scores. You can pass Toml, Yaml or Json file
         #[arg(long, required = true)]
         scores: String,
         /// Specified output format (optional)
@@ -226,10 +226,10 @@ enum CliMode {
     /// Estimate final score using prbablistic description of your scores
     #[command(arg_required_else_help = true)]
     Predict {
-        /// Path to file containing the studied materials
+        /// Path to file containing the studied materials. You can pass Toml, Yaml or Json file
         #[arg(long, required = true)]
         materials: String,
-        /// Path to file  containing estimated scores
+        /// Path to file  containing estimated scores. You can pass Toml, Yaml or Json file
         #[arg(long, required = true)]
         scores: String,
         /// Specified output format (optional)

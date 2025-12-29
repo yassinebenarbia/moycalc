@@ -1,15 +1,15 @@
 use std::collections::HashMap;
 
 use anyhow::anyhow;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 pub struct MaterialProperties {
     pub coef: f32,
     pub units: Vec<f32>,
 }
 
-#[derive(Deserialize, Default)]
+#[derive(Serialize, Deserialize, Default)]
 pub struct Materials {
     pub materials: HashMap<String, MaterialProperties>,
 }

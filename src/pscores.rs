@@ -44,46 +44,102 @@ impl PScores {
     }
 }
 
-#[test]
-fn do_things() {
-    let mut map = HashMap::new();
-    map.insert(
-        "A".to_string(),
-        vec![PScoreType::Beta {
-            alpha: 20.0,
-            beta: 30.0,
-            range: None,
-        }],
-    );
-    map.insert(
-        "B".to_string(),
-        vec![
-            PScoreType::Normal {
-                mean: 3.0,
-                stddev: 1.0,
-                range: None,
-            },
-            PScoreType::Normal {
-                mean: 3.0,
-                stddev: 1.0,
-                range: None,
-            },
-        ],
-    );
+#[allow(unused)]
+mod test {
+    use std::collections::HashMap;
 
-    map.insert(
-        "C".to_string(),
-        vec![PScoreType::Normal {
-            mean: 3.0,
-            stddev: 1.0,
-            range: Some([10.5, 12.5]),
-        }],
-    );
-
-    let pscores = PScores {
-        range: Some([10.0, 20.0]),
-        scores: map,
+    use crate::{
+        material::{MaterialProperties, Materials},
+        pscores::PScoreType,
+        scores::Scores,
     };
-    let s = toml::to_string_pretty(&pscores).unwrap();
-    println!("{s}");
+
+    #[test]
+    fn test_pscore() {
+        let mut map = HashMap::new();
+        map.insert(
+            "Algorithms".to_string(),
+            vec![PScoreType::Beta {
+                alpha: 20.0,
+                beta: 30.0,
+                range: None,
+            }],
+        );
+        map.insert(
+            "Probablity".to_string(),
+            vec![
+                PScoreType::Normal {
+                    mean: 3.0,
+                    stddev: 1.0,
+                    range: None,
+                },
+                PScoreType::Normal {
+                    mean: 3.0,
+                    stddev: 1.0,
+                    range: None,
+                },
+            ],
+        );
+
+        map.insert(
+            "Graph".to_string(),
+            vec![PScoreType::Normal {
+                mean: 3.0,
+                stddev: 1.0,
+                range: Some([10.5, 12.5]),
+            }],
+        );
+
+        let pscores = PScores {
+            range: Some([1.0, 20.0]),
+            scores: map,
+        };
+        let s = serde_yaml::to_string(&pscores).unwrap();
+        println!("{s}");
+    }
+
+    #[test]
+    fn test_score() {
+        let mut map = HashMap::new();
+        map.insert("Algorithms".to_string(), vec![10.0, 14.0]);
+        map.insert("Probablity".to_string(), vec![14.0, 16.0]);
+        map.insert("Graph".to_string(), vec![12.0, 14.0]);
+
+        let scores = Scores {
+            range: Some([1.0, 20.0]),
+            scores: map,
+        };
+        let s = serde_json::to_string_pretty(&scores).unwrap();
+        println!("{s}");
+    }
+
+    #[test]
+    fn test_material() {
+        let mut map = HashMap::new();
+        map.insert(
+            "Algorithms".to_string(),
+            MaterialProperties {
+                coef: 1.0,
+                units: vec![0.2, 0.8],
+            },
+        );
+        map.insert(
+            "Probablity".to_string(),
+            MaterialProperties {
+                coef: 1.0,
+                units: vec![0.2, 0.8],
+            },
+        );
+        map.insert(
+            "Graph".to_string(),
+            MaterialProperties {
+                coef: 1.0,
+                units: vec![0.2, 0.8],
+            },
+        );
+
+        let materials = Materials { materials: map };
+        let s = serde_yaml::to_string(&materials).unwrap();
+        println!("{s}");
+    }
 }

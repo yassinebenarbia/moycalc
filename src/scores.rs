@@ -1,9 +1,9 @@
 use std::collections::HashMap;
 
 use anyhow::anyhow;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
-#[derive(Deserialize, Default)]
+#[derive(Serialize, Deserialize, Default)]
 pub struct Scores {
     pub range: Option<[f32; 2]>,
     pub scores: HashMap<String, Vec<f32>>,
