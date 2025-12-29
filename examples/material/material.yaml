@@ -1,0 +1,16 @@
+materials:
+  Probablity:
+    coef: 1.0
+    units:
+    - 0.2
+    - 0.8
+  Graph:
+    coef: 1.0
+    units:
+    - 0.2
+    - 0.8
+  Algorithms:
+    coef: 1.0
+    units:
+    - 0.2
+    - 0.8

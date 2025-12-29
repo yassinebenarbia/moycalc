@@ -1,0 +1,25 @@
+range:
+- 1.0
+- 20.0
+scores:
+  Graph:
+  - !Normal
+    mean: 3.0
+    stddev: 1.0
+    range:
+    - 10.5
+    - 12.5
+  Algorithms:
+  - !Beta
+    alpha: 20.0
+    beta: 30.0
+    range: null
+  Probablity:
+  - !Normal
+    mean: 3.0
+    stddev: 1.0
+    range: null
+  - !Normal
+    mean: 3.0
+    stddev: 1.0
+    range: null
